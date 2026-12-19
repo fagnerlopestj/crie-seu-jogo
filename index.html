@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crie seu primeiro jogo com IA, sem saber programar · Ebook</title>
+<meta name="description" content="Ebook passo a passo para fazer um jogo de verdade só conversando com a IA (Claude), sem escrever código. Do primeiro pedido ao link no ar. R$ 27.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crie seu primeiro jogo com IA, sem saber programar">
+<meta property="og:description" content="Do primeiro pedido ao link no ar, passo a passo e com prints. Ebook + 3 bônus por R$ 27.">
+<meta property="og:image" content="https://crie-seu-jogo.vercel.app/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#082016">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<style>
+  :root{
+    --verde-escuro:#082016; --verde:#105C3A; --verde-claro:#1a7a4e;
+    --amarelo:#FFD600; --amarelo-escuro:#e6c000;
+    --texto:#14261d; --suave:#4b5f55; --fundo:#f6f8f4; --linha:#dfe7df;
+    --raio:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--texto);background:var(--fundo);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .estreito{max-width:720px}
+  h1,h2,h3{line-height:1.12;letter-spacing:-.01em}
+  h2{font-size:clamp(28px,4.2vw,40px);font-weight:900;margin-bottom:18px}
+  h3{font-size:20px;font-weight:800}
+  p+p{margin-top:14px}
+  strong{font-weight:800}
+  section{padding:76px 0}
+
+  /* botão */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--amarelo);color:var(--verde-escuro);font-weight:900;font-size:19px;text-decoration:none;padding:18px 30px;border-radius:14px;box-shadow:0 6px 0 var(--amarelo-escuro),0 14px 30px rgba(0,0,0,.25);transition:transform .12s ease,box-shadow .12s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 var(--amarelo-escuro),0 18px 34px rgba(0,0,0,.28)}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--amarelo-escuro),0 6px 14px rgba(0,0,0,.2)}
+  .btn small{font-weight:700;font-size:15px;opacity:.8}
+  .nota-btn{font-size:14px;margin-top:12px;opacity:.85}
+
+  /* topo */
+  .hero{background:radial-gradient(1200px 600px at 75% 10%,#1d7a4f 0%,var(--verde) 35%,var(--verde-escuro) 85%);color:#fff;padding:26px 0 84px;overflow:hidden}
+  .marca{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.06em;font-size:14px;color:var(--amarelo);text-transform:uppercase}
+  .marca img{width:38px;height:38px;border-radius:50%}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;margin-top:54px}
+  .hero h1{font-size:clamp(38px,6vw,64px);font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--amarelo)}
+  .hero .sub{font-size:20px;margin:22px 0 32px;color:#dcefe3;max-width:560px}
+  .selos{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:26px;font-size:15px;color:#cfe6d8}
+  .selos span::before{content:"✓ ";color:var(--amarelo);font-weight:900}
+  .capa{position:relative;justify-self:center}
+  .capa img{width:min(360px,80vw);border-radius:10px;box-shadow:0 30px 60px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06);transform:rotate(2.5deg)}
+  .capa .preco-selo{position:absolute;left:-18px;bottom:28px;background:var(--amarelo);color:var(--verde-escuro);font-weight:900;border-radius:50%;width:104px;height:104px;display:grid;place-items:center;text-align:center;line-height:1;font-size:28px;transform:rotate(-10deg);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .capa .preco-selo small{display:block;font-size:12px;font-weight:800;margin-bottom:2px}
+
+  /* história */
+  .historia p{font-size:19px}
+  .destaque{background:#fff;border-left:6px solid var(--amarelo);padding:18px 22px;border-radius:0 12px 12px 0;margin:26px 0;font-size:19px}
+
+  /* jogo */
+  .jogo{background:var(--verde-escuro);color:#fff}
+  .jogo-grid{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+  .jogo p{color:#d3e7da;font-size:18px}
+  .celular{width:300px;height:600px;border:12px solid #0d0d0d;border-radius:38px;overflow:hidden;background:#140d2a;box-shadow:0 30px 60px rgba(0,0,0,.5);position:relative}
+  .celular iframe{width:100%;height:100%;border:0;display:block}
+  .celular .capa-jogo{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:url(img/jogo-final-jogando.jpg) center/cover;cursor:pointer;border:0;width:100%;color:#fff;font:inherit;text-decoration:none}
+  .celular .capa-jogo::before{content:"";position:absolute;inset:0;background:rgba(10,6,30,.55)}
+  .celular .capa-jogo span{position:relative;background:var(--amarelo);color:var(--verde-escuro);font-weight:900;padding:14px 26px;border-radius:999px;font-size:18px}
+  .celular .capa-jogo small{position:relative;font-size:14px;opacity:.9}
+  .link-jogo{margin-top:18px;font-size:15px;color:#b9d6c4}
+  .link-jogo a{color:var(--amarelo);font-weight:700}
+
+  /* para quem */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .cartao{background:#fff;border:1px solid var(--linha);border-radius:var(--raio);padding:28px}
+  .cartao h3{margin-bottom:14px}
+  .lista{list-style:none}
+  .lista li{padding:9px 0 9px 32px;position:relative;border-top:1px solid #eef2ee}
+  .lista li:first-child{border-top:0}
+  .lista.sim li::before{content:"✓";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--verde);color:#fff;font-size:13px;display:grid;place-items:center;font-weight:900}
+  .lista.nao li::before{content:"✕";position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:#e9ece9;color:#6b7a71;font-size:12px;display:grid;place-items:center;font-weight:900}
+
+  /* conteúdo */
+  .conteudo{background:#fff}
+  .caps{list-style:none;counter-reset:cap;display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;margin-top:30px}
+  .caps li{counter-increment:cap;display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--linha)}
+  .caps li::before{content:counter(cap);width:44px;height:44px;border-radius:12px;background:var(--verde);color:var(--amarelo);font-weight:900;font-size:20px;display:grid;place-items:center}
+  .caps b{display:block;font-weight:800}
+  .caps span{color:var(--suave);font-size:15.5px}
+  .paginas{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px}
+  .paginas figure{background:var(--fundo);border-radius:var(--raio);padding:18px}
+  .paginas img{border-radius:6px;box-shadow:0 8px 22px rgba(0,0,0,.12)}
+  .paginas figcaption{font-size:14.5px;color:var(--suave);margin-top:12px;text-align:center}
+
+  /* bônus */
+  .bonus{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .bonus .cartao{padding:24px}
+  .bonus .ico{font-size:30px;margin-bottom:10px}
+  .bonus p{color:var(--suave);font-size:15.5px;margin-top:6px}
+
+  /* custos */
+  .custos{background:#fffbe2;border:1px solid #f1e3a0;border-radius:var(--raio);padding:30px;margin-top:8px}
+  .custos .linha{display:grid;grid-template-columns:180px 1fr;gap:16px;padding:12px 0;border-top:1px dashed #e8d98a}
+  .custos .linha:first-of-type{border-top:0}
+  .custos .val{font-weight:900;color:var(--verde)}
+
+  /* autor */
+  .autor{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:center}
+  .autor img{width:96px;height:96px;border-radius:50%}
+  .autor a{color:var(--verde);font-weight:700}
+
+  /* oferta */
+  .oferta{background:radial-gradient(900px 500px at 50% 0%,#1d7a4f 0%,var(--verde) 40%,var(--verde-escuro) 90%);color:#fff;text-align:center}
+  .oferta-box{max-width:560px;margin:0 auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:38px 28px}
+  .oferta .itens{list-style:none;text-align:left;margin:22px auto 26px;max-width:400px}
+  .oferta .itens li{padding:7px 0 7px 30px;position:relative;color:#dcefe3}
+  .oferta .itens li::before{content:"✓";position:absolute;left:0;color:var(--amarelo);font-weight:900}
+  .valor{font-size:64px;font-weight:900;line-height:1;color:var(--amarelo)}
+  .valor small{font-size:22px;vertical-align:top;margin-right:4px}
+  .valor-sub{color:#cfe6d8;margin:8px 0 26px}
+  .garantia{display:flex;gap:16px;align-items:center;text-align:left;max-width:560px;margin:26px auto 0;color:#dcefe3;font-size:15.5px}
+  .garantia .g{flex:0 0 64px;height:64px;border-radius:50%;border:3px solid var(--amarelo);display:grid;place-items:center;font-weight:900;color:var(--amarelo);line-height:1;text-align:center;font-size:22px}
+  .garantia .g small{font-size:10px;display:block}
+
+  /* faq */
+  details{background:#fff;border:1px solid var(--linha);border-radius:14px;margin-top:12px}
+  summary{cursor:pointer;list-style:none;padding:18px 52px 18px 22px;font-weight:800;position:relative}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:24px;color:var(--verde);font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 22px 20px;color:var(--suave)}
+
+  footer{background:var(--verde-escuro);color:#9fbcab;font-size:14px;padding:36px 0;text-align:center}
+  footer a{color:#dcefe3}
+
+  /* barra fixa no celular */
+  .barra{position:fixed;left:0;right:0;bottom:0;background:rgba(8,32,22,.96);backdrop-filter:blur(8px);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:12px;z-index:10;transform:translateY(110%);transition:transform .25s ease}
+  .barra.on{transform:none}
+  .barra .p{color:#fff;font-weight:900;font-size:20px;line-height:1.1}
+  .barra .p small{display:block;font-weight:600;font-size:12px;color:#b9d6c4}
+  .barra .btn{padding:13px 20px;font-size:16px;box-shadow:0 4px 0 var(--amarelo-escuro)}
+
+  @media (max-width:860px){
+    body{font-size:16.5px}
+    section{padding:58px 0}
+    .hero{padding-bottom:64px}
+    .hero-grid{grid-template-columns:1fr;gap:40px;margin-top:34px}
+    .capa img{width:min(230px,60vw)}
+    .capa .preco-selo{width:84px;height:84px;font-size:22px;left:-26px;bottom:16px}
+    .hero .sub{font-size:18px}
+    .jogo-grid,.duas,.caps,.paginas,.bonus{grid-template-columns:1fr}
+    .jogo-grid{justify-items:center;gap:36px}
+    .celular{width:250px;height:440px}
+    .custos .linha{grid-template-columns:1fr;gap:2px}
+    .barra{display:flex}
+    footer{padding-bottom:110px}
+    .btn{width:100%;flex-direction:column;gap:2px;padding:16px 20px}
+    .btn small{font-size:14px}
+    .barra .btn{width:auto;flex-direction:row}
+    .autor{grid-template-columns:1fr;text-align:center;justify-items:center}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="marca"><img src="img/apple-touch-icon.png" alt="">Vibecodando Jogos</div>
+    <div class="hero-grid">
+      <div>
+        <h1>Faça o seu primeiro <em>jogo com IA</em> hoje, mesmo sem saber programar</h1>
+        <p class="sub">Um guia passo a passo, em português e sem enrolação, para você conversar com a IA, ver o jogo nascer na sua tela e colocá-lo no ar com um link seu. Publicar é grátis.</p>
+        <a class="btn comprar" href="https://pay.kiwify.com.br/U3m1msN">Quero fazer meu primeiro jogo <small>R$ 27 · acesso na hora</small></a>
+        <div class="selos"><span>47 páginas com prints</span><span>27 pedidos prontos</span><span>Garantia de 7 dias</span></div>
+      </div>
+      <div class="capa">
+        <img src="img/capa.jpg" alt="Capa do ebook Crie seu primeiro jogo com IA, sem saber programar" width="300" height="425">
+        <div class="preco-selo"><div><small>só</small>R$ 27</div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="historia">
+  <div class="wrap estreito">
+    <h2>Eu não sou programador. Mesmo assim, fiz meus jogos.</h2>
+    <p>Fiz um dominó online que meus amigos jogam pelo celular, e um jogo de bombas com 8 mundos e chefões. Não escrevi nenhuma linha de código nos dois: fiz tudo conversando com a IA.</p>
+    <p>Isso tem nome: <strong>vibecoding</strong>. Você diz o que quer, a IA escreve o código, você testa e pede o próximo ajuste.</p>
+    <p class="destaque">O difícil não é a IA. É saber <strong>o que pedir, em que ordem, e o que fazer quando dá errado</strong>. E depois sair do "funciona no meu computador" para o "tá aqui o link, joga aí".</p>
+    <p>Este livro é esse caminho, do zero até o link no ar.</p>
+  </div>
+</section>
+
+<section class="jogo" id="jogo">
+  <div class="wrap jogo-grid">
+    <div>
+      <h2>Jogue antes de comprar</h2>
+      <p>Você vai construir o <strong>Chuva de Estrelas</strong>: estrelas caem do céu, você pega com a cestinha e foge das pedras. Tem som, música, recorde salvo e funciona no celular arrastando o dedo.</p>
+      <p>Não é um exemplo de mentira. É o jogo que eu fiz <strong>de verdade</strong> seguindo o livro, pedido por pedido, sem escrever código. Está no ar, funcionando: toque e jogue.</p>
+      <p class="link-jogo">Endereço do jogo: <a href="https://chuva-de-estrelas.vercel.app" target="_blank" rel="noopener">chuva-de-estrelas.vercel.app</a></p>
+    </div>
+    <div class="celular" id="celular">
+      <a class="capa-jogo" href="https://chuva-de-estrelas.vercel.app" target="_blank" rel="noopener" aria-label="Jogar o Chuva de Estrelas (abre em outra aba)"><span>▶ Jogar agora</span><small>abre em tela cheia · grátis</small></a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>É para você?</h2>
+    <div class="duas">
+      <div class="cartao">
+        <h3>É para quem…</h3>
+        <ul class="lista sim">
+          <li>sempre quis fazer um jogo e achava que precisava estudar programação por anos;</li>
+          <li>já conversa com o Claude ou o ChatGPT e quer ver a IA <strong>construindo</strong> alguma coisa;</li>
+          <li>quer fazer um jogo junto com os filhos;</li>
+          <li>quer criar conteúdo (YouTube, TikTok, Instagram) mostrando projetos feitos com IA.</li>
+        </ul>
+      </div>
+      <div class="cartao">
+        <h3>Não é para quem…</h3>
+        <ul class="lista nao">
+          <li>quer aprender a programar linha por linha. Aqui você aprende a <strong>pedir bem</strong>, não a decorar código;</li>
+          <li>espera ficar rico com um jogo em uma semana. No capítulo 7 eu conto, com sinceridade, que um site grande de jogos recusou o meu jogo duas vezes, e o que aprendi com isso.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="conteudo">
+  <div class="wrap">
+    <h2>O que tem dentro</h2>
+    <p>9 capítulos, 47 páginas, com prints de verdade de cada tela.</p>
+    <ol class="caps">
+      <li><div><b>O que é "vibecoding"</b><span>Como funciona conversar com a IA para criar, em linguagem simples.</span></div></li>
+      <li><div><b>Preparando o computador</b><span>Instalar o app do Claude e deixar tudo pronto, sem terminal e sem tela preta.</span></div></li>
+      <li><div><b>O primeiro pedido</b><span>A frase exata que faz o jogo aparecer na sua tela em poucos minutos.</span></div></li>
+      <li><div><b>Testar, consertar e melhorar</b><span>Pedir correções sem se perder, e deixar o próprio Claude testar o jogo para você.</span></div></li>
+      <li><div><b>Guardar no GitHub</b><span>Seu jogo salvo na internet, mesmo que você nunca tenha ouvido falar de GitHub.</span></div></li>
+      <li><div><b>Colocar no ar com a Vercel</b><span>O passo que ninguém explica direito. No fim dele, você tem um link.</span></div></li>
+      <li><div><b>Lições de jogos de verdade</b><span>O que deu certo e o que deu errado no meu dominó online e no meu jogo de 8.300 linhas.</span></div></li>
+      <li><div><b>Banco de pedidos prontos</b><span>20 pedidos para turbinar o jogo: pausa, poderes, cenários, ranking online, dois jogadores e mais.</span></div></li>
+      <li><div><b>Problemas comuns</b><span>O que fazer quando aparece erro, quando a IA "esquece" alguma coisa ou quando o jogo some.</span></div></li>
+    </ol>
+    <div class="paginas">
+      <figure><img src="img/pagina-pedido.jpg" alt="Página do livro com o Pedido 1, o texto exato para colar no Claude" loading="lazy"><figcaption>O pedido exato que fez o jogo, pronto para copiar e colar.</figcaption></figure>
+      <figure><img src="img/pagina-vercel.jpg" alt="Página do livro com os prints da Vercel colocando o jogo no ar" loading="lazy"><figcaption>Cada passo com o print da tela de verdade, marcado em amarelo.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>3 bônus inclusos</h2>
+    <div class="bonus">
+      <div class="cartao"><div class="ico">📄</div><h3>27 pedidos prontos</h3><p>Os 7 pedidos do Chuva de Estrelas e os 20 do banco, num arquivo para copiar e colar, mais um modelo para começar um jogo novo do zero.</p></div>
+      <div class="cartao"><div class="ico">🗂️</div><h3>Código completo do jogo</h3><p>O Chuva de Estrelas pronto (.zip), para comparar com o seu ou usar como ponto de partida.</p></div>
+      <div class="cartao"><div class="ico">✅</div><h3>Checklist de 1 página</h3><p>Para imprimir e deixar do lado do computador enquanto você segue o livro.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap estreito">
+    <h2>Quanto custa seguir o livro, sem surpresa</h2>
+    <div class="custos">
+      <div class="linha"><div class="val">Publicar o jogo: grátis</div><div>GitHub e Vercel têm plano gratuito para projetos pessoais.</div></div>
+      <div class="linha"><div class="val">A IA: a partir de US$ 20/mês</div><div>O livro usa o <strong>Claude</strong>, da Anthropic. A parte que cria o código (Claude Code) precisa de uma assinatura, hoje a partir do plano Pro. Dá para assinar um mês, fazer seus jogos e cancelar quando quiser.</div></div>
+    </div>
+    <p style="margin-top:16px;color:var(--suave)">Prefiro que você saiba disso agora do que descubra no capítulo 2.</p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap estreito">
+    <div class="cartao autor">
+      <img src="img/apple-touch-icon.png" alt="Logo do canal Vibecodando Jogos" loading="lazy">
+      <div>
+        <h3>Quem escreveu</h3>
+        <p>Fagner Lopes, do canal <a href="https://www.youtube.com/@vibecodandojogos" target="_blank" rel="noopener">Vibecodando Jogos</a> no YouTube, onde mostro jogos feitos com IA do zero. Não sou programador de formação. Este livro é o caminho que eu gostaria de ter tido quando comecei.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="oferta" id="comprar">
+  <div class="wrap">
+    <div class="oferta-box">
+      <h2>Comece hoje o seu primeiro jogo</h2>
+      <ul class="itens">
+        <li>Ebook com 9 capítulos e 47 páginas (PDF)</li>
+        <li>27 pedidos prontos para copiar e colar</li>
+        <li>Código completo do Chuva de Estrelas</li>
+        <li>Checklist de 1 página para imprimir</li>
+      </ul>
+      <div class="valor"><small>R$</small>27</div>
+      <p class="valor-sub">pagamento único · Pix, cartão em até 12x ou boleto · acesso na hora</p>
+      <a class="btn comprar" href="https://pay.kiwify.com.br/U3m1msN">Quero fazer meu primeiro jogo</a>
+      <p class="nota-btn">Pagamento seguro pela Kiwify.</p>
+    </div>
+    <div class="garantia">
+      <div class="g"><div>7<small>DIAS</small></div></div>
+      <p><strong>Garantia de 7 dias.</strong> Comprou, leu e achou que não era para você? Peça o reembolso pela própria Kiwify em até 7 dias e receba 100% de volta, sem precisar explicar nada.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap estreito">
+    <h2>Perguntas frequentes</h2>
+    <details><summary>Preciso saber programar?</summary><p>Não. Você escreve em português o que quer, e a IA escreve o código. O livro mostra o que pedir e como pedir.</p></details>
+    <details><summary>Preciso de um computador bom?</summary><p>Não. Basta um computador comum com Windows 10 ou 11 (4 GB de memória já servem) e internet. O jogo roda no navegador. O passo a passo do livro é para Windows.</p></details>
+    <details><summary>Dá para fazer pelo celular?</summary><p>O jogo pronto funciona no celular. Já para criar, o livro usa o computador, que é bem mais confortável.</p></details>
+    <details><summary>Funciona com ChatGPT ou Gemini?</summary><p>O passo a passo é feito com o Claude, que cria os arquivos e testa o jogo sozinho no seu computador. As ideias e os pedidos servem para outras IAs, mas as telas e os botões do livro são do Claude.</p></details>
+    <details><summary>Em quanto tempo eu termino?</summary><p>O primeiro jogo funcionando aparece em poucos minutos. Seguir o livro todo, até o link no ar, leva uma tarde.</p></details>
+    <details><summary>O jogo é meu?</summary><p>Sim. O que você cria é seu: pode mudar, mostrar, postar e mandar para quem quiser.</p></details>
+    <details><summary>Como eu recebo?</summary><p>Logo depois do pagamento, a Kiwify manda o acesso por e-mail. Você entra na área de membros e baixa o PDF e os bônus.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Vibecodando Jogos · <a href="https://www.youtube.com/@vibecodandojogos" target="_blank" rel="noopener">YouTube</a></p>
+    <p style="margin-top:8px">Claude e Claude Code são marcas da Anthropic. GitHub e Vercel pertencem às suas empresas. Este livro não tem ligação nem patrocínio de nenhuma delas.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <div class="p">R$ 27<small>ebook + 3 bônus</small></div>
+  <a class="btn comprar" href="https://pay.kiwify.com.br/U3m1msN" tabindex="-1">Quero o meu</a>
+</div>
+
+<script>
+  // barra de compra no celular: aparece depois do topo e some na área da oferta
+  var barra=document.getElementById('barra'), topo=document.querySelector('.hero'), oferta=document.getElementById('comprar');
+  var verTopo=true, verOferta=false;
+  function atualiza(){ barra.classList.toggle('on', !verTopo && !verOferta); }
+  new IntersectionObserver(function(e){ verTopo=e[0].isIntersecting; atualiza(); }).observe(topo);
+  new IntersectionObserver(function(e){ verOferta=e[0].isIntersecting; atualiza(); }).observe(oferta);
+</script>
+</body>
+</html>
